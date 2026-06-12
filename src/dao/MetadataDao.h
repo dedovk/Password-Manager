@@ -7,23 +7,22 @@
 #include "crypto/CryptoService.h"
 #include "db/Database.h"
 
-struct MetadataRecord
-{
+struct MetadataRecord {
     ByteVector salt;
     KdfParams kdf;
     int version = 1;
     EncryptedBlob canary;
     EncryptedBlob encryptedDek;
+};
 
-    class MetadataDao
-    {
-    public:
-        explicit MetadataDao(Database *db);
+class MetadataDao {
+public:
+    explicit MetadataDao(Database *db);
 
-        bool ensureSchema();
-        bool load(MetadataRecord &out);
-        bool save(const MetadataRecord &record);
+    bool ensureSchema();
+    bool load(MetadataRecord &out);
+    bool save(const MetadataRecord &record);
 
-    private:
-        Database *db_ = nullptr;
-    };
+private:
+    Database *db_ = nullptr;
+};
